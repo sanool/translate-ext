@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "划词翻译",
+  "version": "1.0.0",
+  "description": "选中文字后自动弹出翻译图标，点击即可调用 Kimi 翻译",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.kimi.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
